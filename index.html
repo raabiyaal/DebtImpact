@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Household Debt on Unemployment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Household Debt and Unemployment</h1>
+        <p class="subtitle">
+          County-level unemployment change from 2019 to 2020, mapped against pre-COVID household debt and controls.
+        </p>
+      </div>
+
+      <div class="control-group">
+        <div id="metric-buttons" class="button-stack"></div>
+      </div>
+
+      <div class="data-source">
+        Sources: BLS (LAUS, QCEW), Federal Reserve Bank of New York, U.S. Census Bureau (ACS), BEA.
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="legend-wrap">
+        <div class="legend-title">County Choropleth</div>
+        <div id="metric-label" class="legend-subtitle"></div>
+        <div id="legend"></div>
+      </div>
+
+      <div id="map-container">
+        <div class="map-controls">
+          <button class="zoom-btn" data-zoom="in">+</button>
+          <button class="zoom-btn" data-zoom="out">-</button>
+        </div>
+        <svg id="map" width="100%" height="100%" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip" style="opacity: 0;"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

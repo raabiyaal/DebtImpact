@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --paper: #f4f1ea;
+  --panel: #ffffff;
+  --accent: #274c77;
+  --accent-light: #e7edf5;
+  --stroke: #d9d6cf;
+  --shadow: 0 18px 45px rgba(31, 41, 55, 0.12);
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #f7f2e8, #e5e2da);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.container {
+  display: flex;
+  gap: 22px;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: calc(100vh - 36px);
+}
+
+.sidebar {
+  width: 320px;
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand h1 {
+  font-family: "Source Serif 4", serif;
+  font-size: 24px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  padding-left: 2px;
+}
+
+.control-label {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 56vh;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.control-divider {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  padding-top: 6px;
+}
+
+.btn {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: #faf9f6;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 6px 14px rgba(39, 76, 119, 0.2);
+}
+
+.data-source {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--stroke);
+  padding-top: 14px;
+}
+
+.main-content {
+  flex: 1;
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legend-title {
+  font-family: "Source Serif 4", serif;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.legend-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#legend canvas {
+  border-radius: 6px;
+  border: 1px solid var(--stroke);
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+#map-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+#map {
+  width: 100%;
+  height: auto;
+  max-height: 680px;
+}
+
+.county {
+  stroke: #ffffff;
+  stroke-width: 0.3px;
+  transition: opacity 0.2s ease;
+}
+
+.county:hover {
+  opacity: 0.85;
+  stroke-width: 1px;
+}
+
+.map-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.zoom-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: #ffffff;
+  font-size: 18px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.zoom-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.tooltip {
+  position: absolute;
+  background: rgba(31, 41, 55, 0.95);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  pointer-events: none;
+  font-size: 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2);
+}
+
+.tooltip-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.tooltip span {
+  color: #cbd5f5;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .button-stack {
+    max-height: 32vh;
+  }
+}
